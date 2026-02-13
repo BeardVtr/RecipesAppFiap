@@ -17,24 +17,26 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import br.com.fiap.recipes.ui.theme.RecipesTheme
+import br.com.fiap.recipes.ui.theme.poppinsFamily
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,7 +44,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             RecipesTheme {
-
+                InicialScreen()
                 }
             }
         }
@@ -53,8 +55,9 @@ class MainActivity : ComponentActivity() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(color = Color(0xFFFFFFFF))
-
+                .background(
+                    color = MaterialTheme.colorScheme.background
+                )
         ) {
             Card (
                 modifier = Modifier
@@ -66,7 +69,7 @@ class MainActivity : ComponentActivity() {
                 ),
                 colors = CardDefaults
                     .cardColors(
-                        containerColor = Color(0xFFED1459)
+                        containerColor = MaterialTheme.colorScheme.primary
                     )
             ) {
             }
@@ -80,7 +83,7 @@ class MainActivity : ComponentActivity() {
                 ),
                 colors = CardDefaults
                     .cardColors(
-                        containerColor = Color(0xFFED1459)
+                        containerColor = MaterialTheme.colorScheme.primary
                     )
             ) {
             }
@@ -88,10 +91,8 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier
                     .padding(16.dp)
                     .fillMaxWidth()
-                    .background(color = Color(0xFFFFFFFF))
+                    .background(color = MaterialTheme.colorScheme.background)
                     .align(Alignment.Center)
-
-
             ) {
                 Image(
                 painter = painterResource(R.drawable.cooking),
@@ -105,25 +106,19 @@ class MainActivity : ComponentActivity() {
                 Column (
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(color = Color.White)
-
+                        .background(color = MaterialTheme.colorScheme.background)
                 ) {
                     Text(
-                        text = "UNLIMITED PREMIUM RECIPES",
-                        fontSize = 16.sp,
-                        color = Color(0xFF868080),
-                        fontWeight = FontWeight.Bold
+                        text = stringResource(R.string.app_description),
+                        color = MaterialTheme.colorScheme.secondary,
+                        style = MaterialTheme.typography.titleSmall
                     )
                     Text(
-                        text = "Start \nCooking",
-                        fontSize = 64.sp,
-                        lineHeight = 54.sp,
-                        color = Color(0xFFED1459),
-                        fontWeight = FontWeight.Bold,
+                        text = stringResource(R.string.app_title),
+                        color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.displayLarge,
                         modifier = Modifier
                             .padding(top = 8.dp, bottom = 8.dp)
-
-
                     )
 
                     Row {
@@ -131,19 +126,19 @@ class MainActivity : ComponentActivity() {
                             onClick = {},
                             colors = ButtonDefaults
                                 .buttonColors(
-                                    containerColor = Color(0xFFED1459)
+                                    containerColor = MaterialTheme.colorScheme.primary
                                 ),
                                     border = BorderStroke(
                                         width = 1.dp,
-                                        color = Color(0xFFFFC107)
+                                        color = MaterialTheme.colorScheme.tertiary
                                     ),
                                     modifier = Modifier
                                         .size(width = 130.dp, height = 50.dp)
                         ) {
                             Text(
-                                text = "Login",
+                                text = stringResource(R.string.button_login),
                                 fontSize = 16.sp,
-                                color = Color(0xFFFFFFFF),
+                                color = MaterialTheme.colorScheme.onPrimary,
                                 fontWeight = FontWeight.Bold
                             )
 
@@ -153,19 +148,19 @@ class MainActivity : ComponentActivity() {
                             onClick = {},
                             colors = ButtonDefaults
                             .buttonColors(
-                            containerColor = Color(0xFFFFC107)
+                            containerColor = MaterialTheme.colorScheme.tertiary
                             ),
                             border = BorderStroke(
                                 width = 1.dp,
-                                color = Color(0xFFED1459)
+                                color = MaterialTheme.colorScheme.primary
                             ),
                             modifier = Modifier
                                 .size(width = 130.dp, height = 50.dp)
                         ) {
                             Text(
-                                text = "Sign Up",
+                                text = stringResource(R.string.button_sign_up),
                                 fontSize = 16.sp,
-                                color = Color(0xFFED1459),
+                                color = MaterialTheme.colorScheme.onTertiary,
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -176,7 +171,11 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    @Preview(showSystemUi = true, showBackground = true)
+    @Preview(
+        showSystemUi = true,
+        showBackground = true,
+        uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES
+    )
     fun InicialScreenPreview(){
         RecipesTheme {
             InicialScreen()
