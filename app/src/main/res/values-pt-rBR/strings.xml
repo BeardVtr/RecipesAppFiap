@@ -5,4 +5,20 @@
     <string name="app_description">RECEITAS PREMIUM ILIMITADAS</string>
     <string name="button_login">Entrar</string>
     <string name="button_sign_up">Registrar-se</string>
+    <string name="sign_up">Registrar-se</string>
+    <string name="create_an_account">Crie sua conta</string>
+    <string name="user_image">Imagem de Usuário</string>
+    <string name="camera_icon">Icone de Câmera</string>
+    <string name="your_name">Seu nome</string>
+    <string name="user_icon">Icone de Usuário</string>
+    <string name="your_e_mail">Seu e-mail</string>
+    <string name="e_mail_logo">E-mail logo</string>
+    <string name="your_password">Sua senha</string>
+    <string name="password_icon">Icone de senha</string>
+    <string name="remove_red_eye_icon">Remover ícone de olho vermelho</string>
+    <string name="login">Login</string>
+    <string name="please_sign_in_to_continue">Por favor, faça login para continuar</string>
+    <string name="sign_in">Entrar</string>
+    <string name="don_t_have_an_account">"Don't have an account?"</string>
+
 </resources>

@@ -4,4 +4,19 @@
     <string name="app_description">Unlimited Premium Recipes</string>"
     <string name="button_login">Login</string>
     <string name="button_sign_up">Sign Up</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="create_an_account">Create an account</string>
+    <string name="user_image">User Image</string>
+    <string name="camera_icon">Camera Icon</string>
+    <string name="your_name">Your name</string>
+    <string name="user_icon">User Icon</string>
+    <string name="e_mail_logo">E-mail logo</string>
+    <string name="your_e_mail">Your e-mail</string>
+    <string name="your_password">Your password</string>
+    <string name="password_icon">Password Icon</string>
+    <string name="remove_red_eye_icon">Remove Red Eye Icon</string>
+    <string name="login">Login</string>
+    <string name="please_sign_in_to_continue">Please, sign in to continue</string>
+    <string name="sign_in">Sign in</string>
+    <string name="don_t_have_an_account">"Don't have an account? "</string>
 </resources>
