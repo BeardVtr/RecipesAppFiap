@@ -1,11 +1,11 @@
 package br.com.fiap.recipes.screens
 
+import android.util.Patterns
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,34 +15,42 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddAPhoto
+import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Mail
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.RemoveRedEye
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExposedDropdownMenuDefaults.outlinedTextFieldColors
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.paint
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.VerticalAlignmentLine
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import br.com.fiap.recipes.R
+import br.com.fiap.recipes.model.User
+import br.com.fiap.recipes.navigation.Destination
+import br.com.fiap.recipes.repository.SharedPreferencesUserRepository
 import br.com.fiap.recipes.ui.theme.RecipesTheme
-import org.intellij.lang.annotations.JdkConstants
 
 @Composable
-fun SignupScreen(modifier: Modifier = Modifier) {
+fun SignupScreen(navController: NavController) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -68,7 +76,7 @@ fun SignupScreen(modifier: Modifier = Modifier) {
             TitleComponent()
             Spacer(modifier = Modifier.height(48.dp))
             UserImage()
-            SigupUserForm()
+            SigupUserForm(navController)
         }
     }
 }
@@ -81,7 +89,7 @@ fun SignupScreen(modifier: Modifier = Modifier) {
 @Composable
 private fun SignupScreenPreview() {
     RecipesTheme {
-        SignupScreen()
+        SignupScreen(rememberNavController())
     }
 }
 
@@ -150,7 +158,45 @@ private fun UserImagePreview() {
 }
 
 @Composable
-fun SigupUserForm(modifier: Modifier = Modifier) {
+fun SigupUserForm(navController: NavController) {
+
+    //Variáveis de estado para os campos de texto
+
+    var name by remember {
+        mutableStateOf("")
+    }
+    var email by remember {
+        mutableStateOf("")
+    }
+    var password by remember {
+        mutableStateOf("")
+    }
+
+    //Verifica se há erros nos dados
+
+    var isNameError by remember {mutableStateOf(false)}
+    var isEmailError by remember {mutableStateOf(false)}
+    var isPasswordError by remember {mutableStateOf(false)}
+
+    //Controla exib de msg de erro
+
+    var showDialogError by remember { mutableStateOf(false) }
+    var showDialogSuccess by remember { mutableStateOf(false) }
+
+    //verifica se os dados estão corretos
+
+    fun validade(): Boolean{
+        isNameError = name.length < 3
+        isEmailError = email.length < 3 || !Patterns.EMAIL_ADDRESS.matcher(email).matches()
+        isPasswordError = password.length < 3
+        return !isNameError && !isEmailError && !isPasswordError
+    }
+
+
+    //Criar instancia do SharedPreferencesUserRepository
+
+    val userRepository = SharedPreferencesUserRepository(LocalContext.current)
+
 
     Column (modifier = Modifier
         .fillMaxWidth()
@@ -160,8 +206,10 @@ fun SigupUserForm(modifier: Modifier = Modifier) {
         //NOME DO USUARIO
 
         OutlinedTextField(
-            value = "",
-            onValueChange = {},
+            value = name,
+            onValueChange = {
+                name = it
+            },
             modifier = Modifier
                 .fillMaxWidth(),
             label = {
@@ -180,14 +228,36 @@ fun SigupUserForm(modifier: Modifier = Modifier) {
                     contentDescription = stringResource(R.string.user_icon),
                     tint = MaterialTheme.colorScheme.tertiary
                 )
+            },
+            isError = isNameError,
+            trailingIcon = {
+                if(isNameError){
+                    Icon(
+                        imageVector = Icons.Default.Error,
+                        contentDescription = "Error",
+                        tint = MaterialTheme.colorScheme.error
+                    )
+                }
+            },
+            supportingText = {
+                if(isNameError){
+                    Text(
+                        text = "Name must have at least 3 characters",
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.End
+                    )
+                }
             }
         )
 
         //EMAIL DO USUARIO
 
         OutlinedTextField(
-            value = "",
-            onValueChange = {},
+            value = email,
+            onValueChange = {
+                email = it
+            },
             modifier = Modifier
                 .fillMaxWidth(),
             label = {
@@ -208,14 +278,36 @@ fun SigupUserForm(modifier: Modifier = Modifier) {
                     contentDescription = stringResource(R.string.e_mail_logo),
                     tint = MaterialTheme.colorScheme.tertiary
                 )
+            },
+            isError = isEmailError,
+            trailingIcon = {
+                if(isEmailError){
+                    Icon(
+                        imageVector = Icons.Default.Error,
+                        contentDescription = "Error",
+                        tint = MaterialTheme.colorScheme.error
+                    )
+                }
+            },
+            supportingText = {
+                if(isEmailError){
+                    Text(
+                        text = "Email must have at least 3 characters",
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.End
+                    )
+                }
             }
         )
 
 // SENHA DO USUARIO
 
         OutlinedTextField(
-            value = "",
-            onValueChange = {},
+            value = password,
+            onValueChange = {
+                password = it
+            },
             modifier = Modifier
                 .fillMaxWidth(),
             label = {
@@ -237,17 +329,46 @@ fun SigupUserForm(modifier: Modifier = Modifier) {
                     tint = MaterialTheme.colorScheme.tertiary
                 )
             },
+            isError = isPasswordError,
             trailingIcon = {
-                Icon(
-                    imageVector = Icons.Default.RemoveRedEye,
-                    contentDescription = stringResource(R.string.remove_red_eye_icon),
-                    tint = MaterialTheme.colorScheme.tertiary
-                )
+                if(isPasswordError){
+                    Icon(
+                        imageVector = Icons.Default.Error,
+                        contentDescription = "Error",
+                        tint = MaterialTheme.colorScheme.error
+                    )
+                }
+            },
+            supportingText = {
+                if(isPasswordError){
+                    Text(
+                        text = "Password must have at least 3 characters",
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.End
+                    )
+                }
             }
         )
+
+        // BOTÃO CRIAR CONTA
+
         Spacer(modifier = Modifier.height(32.dp))
         Button(
-            onClick = {},
+            onClick = {
+                if (validade()){
+                    userRepository.saveUser(
+                        User(
+                            name = name,
+                            email = email,
+                            password = password
+                        )
+                    )
+                    showDialogSuccess = true
+                } else {
+                    showDialogError = true
+                }
+            },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(48.dp),
@@ -258,7 +379,49 @@ fun SigupUserForm(modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.labelMedium
             )
         }
+    }
+    //caixa de dialogo de sucesso
+    if (showDialogSuccess){
+        AlertDialog(
+            onDismissRequest = { showDialogError = false },
+            title = {
+                Text(text = "Success")
+            },
+            text = {
+                Text(text = "User created successfully")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        navController.navigate(Destination.LoginScreen.route)
+                    }
+                ) {
+                    Text(text = "OK")
+                }
+            }
+        )
+    }
 
+    // caixa de dialogo de erro
+    if (showDialogError) {
+        AlertDialog(
+            onDismissRequest = { showDialogError = false },
+            title = {
+                Text(text = "Error")
+            },
+            text = {
+                Text(text = "Please check your information")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showDialogError = false
+                    }
+                ) {
+                    Text(text = "OK")
+                }
+            }
+        )
     }
 }
 
@@ -269,6 +432,6 @@ fun SigupUserForm(modifier: Modifier = Modifier) {
 @Composable
 private fun SigupUserFormPreview() {
     RecipesTheme {
-        SigupUserForm()
+        SigupUserForm(rememberNavController())
     }
 }

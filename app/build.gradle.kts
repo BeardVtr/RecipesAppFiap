@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -59,4 +60,12 @@ dependencies {
 
     //MAIS ICONES
     implementation("androidx.compose.material:material-icons-extended-android:1.7.8")
+
+    //NAVIGATION COMPOSE DEPENDENCIES
+    implementation(libs.androidx.navigation.compose)
+
+    //ROOM DEPENDENCIES
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.compiler)
+    ksp(libs.androidx.room.compiler)
 }
